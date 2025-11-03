@@ -128,15 +128,11 @@ class ApiView(MethodView):
         return self.schema
 
     def format_validation_error(self, error):
-        message, path = error
-        pointer = '/data/{}'.format(
-            '/'.join(str(field_key) for field_key in path),
-        )
-
+        """TODO: Implement this function"""
         return {
-            'code': 'invalid_data',
-            'detail': message,
-            'source': {'pointer': pointer},
+            'code': 'invalid_field',
+            'detail': error.message,
+            'source': {'pointer': error.field_name},
         }
 
     def validate_request_id(self, data, expected_id):
