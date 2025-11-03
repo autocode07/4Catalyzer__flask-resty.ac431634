@@ -440,22 +440,8 @@ class ModelView(ApiView):
             raise self.resolve_integrity_error(e)
 
     def resolve_integrity_error(self, error):
-        original_error = error.orig
-
-        if (
-            hasattr(original_error, 'pgcode') and
-            original_error.pgcode in (
-                '23502',  # not_null_violation
-                '23514',  # check_violation
-            )
-        ):
-            # Using the psycopg2 error code, we can tell that this was not from
-            # an integrity error that was not a conflict. This means there was
-            # a schema bug, so we emit an interal server error instead.
-            return error
-
-        flask.current_app.logger.exception("handled integrity error")
-        return ApiError(409, {'code': 'invalid_data.conflict'})
+        """Convert SQLAlchemy IntegrityError to ApiError."""
+        raise ApiError(409, {'code': 'integrity_error'})
 
     def set_item_response_meta(self, item):
         super(ModelView, self).set_item_response_meta(item)
