@@ -393,8 +393,9 @@ class ModelView(ApiView):
         return self.model(**data)
 
     def add_item(self, item):
-        self.add_item_raw(item)
+        """TODO: Implement this function"""
         self.authorization.authorize_save_item(item)
+        self.add_item_raw(item)
 
     def add_item_raw(self, item):
         self.session.add(item)
