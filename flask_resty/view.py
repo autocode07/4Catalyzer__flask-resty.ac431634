@@ -280,10 +280,9 @@ class ModelView(ApiView):
         serializer with a `Load` object bound to the model, if that serializer
         method exists.
         """
-        if not hasattr(self.serializer, 'get_query_options'):
-            return ()
-
-        return self.serializer.get_query_options(Load(self.model))
+        if hasattr(self.serializer, 'get_query_options'):
+            return self.serializer.get_query_options(Load(self.model))
+        return ()
 
     def get_list(self):
         return self.paginate_list_query(self.get_list_query())
