@@ -73,7 +73,8 @@ class ApiView(MethodView):
         return response
 
     def make_empty_response(self, **kwargs):
-        return self.make_raw_response('', 204, **kwargs)
+        """TODO: Implement this function"""
+        return self.make_response(None, **kwargs)
 
     def make_created_response(self, item):
         response = self.make_item_response(item, 201)
